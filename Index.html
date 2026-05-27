@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    :root{--primary:#02583D;--primary-light:#e7f4ef;--bg:#f6f8f7;--text:#111827;--muted:#6b7280;--line:#e5e7eb}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Pretendard,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
+    .logo-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
+    .logo-mark{width:44px;height:44px;border-radius:16px;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:900}
+    .logo{font-weight:900;font-size:18px}.logo-sub{font-size:12px;color:var(--muted)}
+    .main-nav{display:flex;gap:8px;flex-wrap:wrap}
+    .main-nav button,.tab-btn{border:0;background:transparent;padding:11px 15px;border-radius:999px;font-weight:800;cursor:pointer;font-family:Pretendard,Arial,sans-serif}
+    .main-nav button:hover,.tab-btn:hover{background:var(--primary-light);color:var(--primary)}
+    .main-nav button.active,.tab-btn.active{background:var(--primary);color:white}
+    .page{display:none;max-width:1180px;margin:0 auto;padding:50px 20px}
+    .page.active{display:block}
+    .hero{color:white;border-radius:32px;padding:72px 52px;margin-bottom:28px;background:linear-gradient(135deg,rgba(2,88,61,.92),rgba(1,65,45,.78))}
+    .hero h1{margin:0 0 16px;font-size:46px;line-height:1.2}.hero p{max-width:760px;line-height:1.8;font-size:18px}
+    .card{background:white;border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px;background:#eef3f0;padding:8px;border-radius:24px}
+    .facility-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .facility-photo{aspect-ratio:4/3;border-radius:18px;background:#e5e7eb;background-size:cover;background-position:center;position:relative}
+    .facility-photo span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.5);color:white;border-radius:999px;padding:5px 10px;font-size:12px}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    .primary,.secondary{border:0;border-radius:14px;padding:12px 18px;cursor:pointer;font-weight:800;text-decoration:none;font-family:Pretendard,Arial,sans-serif}
+    .primary{background:var(--primary);color:white}.secondary{background:#f3f4f6;color:#111827}
+    .map-box{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:white}
+    .map-frame{width:100%;height:420px;border:0}
+    input,textarea{width:100%;padding:13px;border:1px solid #d1d5db;border-radius:14px;margin-top:8px;margin-bottom:12px;font-family:Pretendard,Arial,sans-serif}
+    textarea{min-height:120px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;background:white}
+    th,td{border-bottom:1px solid var(--line);padding:14px;text-align:left;vertical-align:top}
+    th{background:#f8faf9}
+    .info-table th{width:160px;background:var(--primary-light);color:var(--primary)}
+    .detail-text,.info-table td{white-space:pre-line;line-height:1.7}
+    .badge{background:var(--primary-light);color:var(--primary);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+    .total-row td{background:var(--primary-light);color:var(--primary);font-weight:900}
+    .session-table th,.session-table td{text-align:center;vertical-align:middle}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.48);display:none;align-items:center;justify-content:center;padding:24px;z-index:200}
+    .modal.active{display:flex}.modal-box{background:white;border-radius:26px;padding:26px;max-width:720px;width:100%;max-height:90vh;overflow:auto}
+    .footer{background:#111827;color:white;padding:34px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+    .footer p{margin:6px 0;color:rgba(255,255,255,.8)}
+    @media(max-width:900px){.header{display:block}.main-nav{margin-top:14px}.grid-2,.facility-grid{grid-template-columns:1fr}.hero{padding:42px 28px}.hero h1{font-size:32px}}
+  </style>
+</head>
+
+<body>
+<header class="header">
+  <div class="logo-wrap" id="homeLogo">
+    <div class="logo-mark">AI</div>
+    <div>
+      <div class="logo">바이오메디컬 AI 특화 공동훈련센터</div>
+      <div class="logo-sub">Biomedical AX Innovation Platform</div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <button type="button" data-page="business" class="active">📌 사업안내</button>
+    <button type="button" data-page="center">🏢 센터소개</button>
+    <button type="button" data-page="training">📚 훈련신청</button>
+    <button type="button" data-page="partners">🤝 협약기업</button>
+    <button type="button" data-page="notice">📋 공지사항</button>
+  </nav>
+</header>
+
+<main>
+  <section id="business" class="page active"></section>
+  <section id="center" class="page"></section>
+  <section id="training" class="page"></section>
+  <section id="partners" class="page"></section>
+  <section id="notice" class="page"></section>
+</main>
+
+<footer class="footer">
+  <div><strong>바이오메디컬 AI 특화 공동훈련센터</strong><p>이화의료아카데미 · 글로벌소프트웨어캠퍼스</p></div>
+  <div><p><b>이화의료아카데미</b> 02-6986-2714</p><p><b>글로벌소프트웨어캠퍼스</b> 070-4418-0811</p><p><b>담당자</b> AI 특화 공동훈련센터 운영 담당자</p></div>
+</footer>
+
+<div id="modal" class="modal"></div>
+
+<script>
+var DATA={courses:[],curriculum:[],sessions:[],partners:[],notices:[],faq:[],inquiries:[]};
+var selectedCenter='ewha',selectedMapType='google',selectedCategory='AX일반훈련',selectedCourseId='',selectedNotice='공지사항',partnerPage=1,pageSize=10;
+
+var FACILITY_IMAGES={
+  ewha:[
+    {title:'시설사진1',url:''}, // 이화의료아카데미 시설사진1 URL
+    {title:'시설사진2',url:''}, // 이화의료아카데미 시설사진2 URL
+    {title:'시설사진3',url:''}, // 이화의료아카데미 시설사진3 URL
+    {title:'시설사진4',url:''}  // 이화의료아카데미 시설사진4 URL
+  ],
+  gsc:[
+    {title:'시설사진1',url:''}, // GSC 시설사진1 URL
+    {title:'시설사진2',url:''}, // GSC 시설사진2 URL
+    {title:'시설사진3',url:''}, // GSC 시설사진3 URL
+    {title:'시설사진4',url:''}  // GSC 시설사진4 URL
+  ]
+};
+
+window.addEventListener('load',function(){
+  bindMainNavigation();
+  renderAll();
+
+  if(typeof google!=='undefined'&&google.script&&google.script.run){
+    google.script.run.withSuccessHandler(function(data){
+      DATA=data||DATA;
+      renderAll();
+    }).withFailureHandler(function(error){
+      alert('데이터 로딩 오류: '+error.message);
+    }).getInitialData();
+  }
+});
+
+function bindMainNavigation(){
+  var navButtons=document.querySelectorAll('[data-page]');
+  for(var i=0;i<navButtons.length;i++){
+    navButtons[i].addEventListener('click',function(){showPage(this.getAttribute('data-page'));});
+  }
+  document.getElementById('homeLogo').addEventListener('click',function(){showPage('business');});
+}
+
+function showPage(id){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  var target=document.getElementById(id);
+  if(target) target.classList.add('active');
+
+  var navButtons=document.querySelectorAll('[data-page]');
+  for(var j=0;j<navButtons.length;j++) navButtons[j].classList.remove('active');
+  var activeBtn=document.querySelector('[data-page="'+id+'"]');
+  if(activeBtn) activeBtn.classList.add('active');
+}
+
+function renderAll(){renderBusiness();renderCenter();renderTraining();renderPartners();renderNotice();}
+
+function renderBusiness(){
+  document.getElementById('business').innerHTML=
+    '<div class="hero"><h1>바이오메디컬 AI 특화 공동훈련센터</h1><p>AI와 데이터 기반의 바이오메디컬 산업 혁신을 지원하는 AX 전문 교육 플랫폼입니다.</p></div>'+
+    '<div class="grid-2">'+
+    '<div class="card"><h2>📌 국가인적자원개발컨소시엄 사업 소개</h2><p>중소·중견기업의 직업능력개발 훈련을 지원하는 공동훈련 사업입니다.</p></div>'+
+    '<div class="card"><h2>🤖 AI 특화 공동훈련센터 사업 소개</h2><p>협약기업의 AI 전환 및 디지털 혁신을 지원하기 위한 AX 기반 공동훈련센터입니다.</p></div>'+
+    '</div>';
+}
+
+function renderCenter(){
+  document.getElementById('center').innerHTML=
+    '<div class="tabs">'+
+    '<button type="button" class="tab-btn '+(selectedCenter==='ewha'?'active':'')+'" data-center="ewha">🏥 이화의료아카데미</button>'+
+    '<button type="button" class="tab-btn '+(selectedCenter==='gsc'?'active':'')+'" data-center="gsc">💻 글로벌소프트웨어캠퍼스</button>'+
+    '</div><div id="centerContent"></div>';
+
+  var buttons=document.querySelectorAll('[data-center]');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){
+      selectedCenter=this.getAttribute('data-center');
+      selectedMapType='google';
+      renderCenter();
+    });
+  }
+  renderCenterContent();
+}
+
+function renderCenterContent(){
+  var c;
+  if(selectedCenter==='ewha'){
+    c={title:'이화의료아카데미',desc1:'의료·바이오 기반 AI 융합 교육과정을 운영합니다.',desc2:'임상데이터 및 의료 전문가 기반 AI 실증·검증을 지원합니다.',homepage:'https://part.eumc.ac.kr/dept/hubig/index.do',address:'서울특별시 강서구 공항대로 260 이대서울병원',googleMap:'https://maps.google.com/maps?q='+encodeURIComponent('서울특별시 강서구 공항대로 260 이대서울병원')+'&z=15&output=embed',naverMap:'https://map.naver.com/p/search/'+encodeURIComponent('서울특별시 강서구 공항대로 260 이대서울병원'),images:FACILITY_IMAGES.ewha};
+  }else{
+    c={title:'글로벌소프트웨어캠퍼스',desc1:'AI·SW 기반 실무형 융합인재 양성기관입니다.',desc2:'생성형 AI 활용, 임상 데이터 분석 등 실무형 교육을 제공합니다.',homepage:'https://gscampus.net',address:'서울특별시 서대문구 연세로 8-1 버티고빌딩 11층',googleMap:'https://maps.google.com/maps?q='+encodeURIComponent('서울특별시 서대문구 연세로 8-1 버티고빌딩 11층')+'&z=15&output=embed',naverMap:'https://map.naver.com/p/search/'+encodeURIComponent('서울특별시 서대문구 연세로 8-1 버티고빌딩 11층'),images:FACILITY_IMAGES.gsc};
+  }
+
+  var mapSrc=selectedMapType==='google'?c.googleMap:c.naverMap;
+  var photos='';
+  for(var i=0;i<c.images.length;i++){
+    var img=c.images[i];
+    var style=img.url?' style="background-image:url(\''+img.url+'\')"':'';
+    photos+='<div class="facility-photo"'+style+'><span>'+img.title+'</span></div>';
+  }
+
+  document.getElementById('centerContent').innerHTML=
+    '<div class="card"><h2>'+c.title+'</h2><p>'+c.desc1+'</p><p>'+c.desc2+'</p>'+
+    '<div class="button-row"><a class="primary" href="'+c.homepage+'" target="_blank">홈페이지 바로가기</a></div>'+
+    '<h3>🖼 시설 소개</h3><div class="facility-grid">'+photos+'</div>'+
+    '<h3>📍 오시는 길</h3><p>'+c.address+'</p>'+
+    '<div class="button-row"><button type="button" class="'+(selectedMapType==='google'?'primary':'secondary')+'" id="googleBtn">구글지도 보기</button><button type="button" class="'+(selectedMapType==='naver'?'primary':'secondary')+'" id="naverBtn">네이버지도 보기</button></div>'+
+    '<div class="map-box"><iframe class="map-frame" src="'+mapSrc+'" loading="lazy"></iframe></div>'+
+    '<p style="font-size:13px;color:#6b7280;">※ 네이버 지도는 보안정책에 따라 일부 브라우저에서 iframe 표시가 제한될 수 있습니다.</p>'+
+    '</div>';
+
+  document.getElementById('googleBtn').addEventListener('click',function(){selectedMapType='google';renderCenterContent();});
+  document.getElementById('naverBtn').addEventListener('click',function(){selectedMapType='naver';renderCenterContent();});
+}
+
+function renderTraining(){
+  document.getElementById('training').innerHTML=
+    '<h1>📚 훈련신청</h1>'+
+    '<div class="tabs">'+
+    '<button type="button" class="tab-btn '+(selectedCategory==='AX일반훈련'?'active':'')+'" data-cat="AX일반훈련">📘 AX 일반훈련</button>'+
+    '<button type="button" class="tab-btn '+(selectedCategory==='AX전문훈련'?'active':'')+'" data-cat="AX전문훈련">🧪 AX 전문훈련</button>'+
+    '<button type="button" class="tab-btn '+(selectedCategory==='AX확산행사'?'active':'')+'" data-cat="AX확산행사">🎤 AX 확산행사</button>'+
+    '</div><div id="courseList"></div>';
+
+  var buttons=document.querySelectorAll('[data-cat]');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){
+      selectedCategory=this.getAttribute('data-cat');
+      selectedCourseId='';
+      renderTraining();
+    });
+  }
+  renderCourseList();
+}
+
+function renderCourseList(){
+  var courses=DATA.courses.filter(function(c){return String(c['구분']||'').trim()===selectedCategory;});
+  if(!selectedCourseId&&courses.length>0) selectedCourseId=courses[0]['과정ID'];
+
+  if(courses.length===0){
+    document.getElementById('courseList').innerHTML='<div class="card">등록된 과정이 없습니다.</div>';
+    return;
+  }
+
+  var course=courses.find(function(c){return c['과정ID']===selectedCourseId;})||courses[0];
+  var courseButtons='';
+  for(var i=0;i<courses.length;i++){
+    var c=courses[i];
+    courseButtons+='<button type="button" class="tab-btn '+(course['과정ID']===c['과정ID']?'active':'')+'" data-course="'+c['과정ID']+'">📋 '+c['과정명']+'</button>';
+  }
+
+  var curriculum=DATA.curriculum.filter(function(r){return r['과정ID']===course['과정ID'];}).sort(function(a,b){return Number(a['정렬순서'])-Number(b['정렬순서']);});
+  var totalHours=0;
+  var curriculumRows='';
+
+  for(var j=0;j<curriculum.length;j++){
+    var row=curriculum[j];
+    var hour=parseFloat(String(row['시간']||'0').replace(/[^0-9.]/g,''));
+    if(!isNaN(hour)) totalHours+=hour;
+
+    var currentDay=row['일차']||'';
+    var prevDay=j>0?curriculum[j-1]['일차']:null;
+    curriculumRows+='<tr>';
+
+    if(currentDay!==prevDay){
+      var rowSpan=curriculum.filter(function(x){return x['일차']===currentDay;}).length;
+      curriculumRows+='<td rowspan="'+rowSpan+'">'+currentDay+'</td>';
+    }
+
+    curriculumRows+='<td>'+(row['주제']||'')+'</td><td class="detail-text">'+(row['세부내용']||'')+'</td><td>'+(row['시간']||'')+'</td></tr>';
+  }
+
+  if(curriculum.length>0){
+    curriculumRows+='<tr class="total-row"><td colspan="3">총 훈련시간</td><td>'+totalHours+'</td></tr>';
+  }
+
+  var sessionRows='';
+  for(var k=0;k<DATA.sessions.length;k++){
+    var s=DATA.sessions[k];
+    if(s['과정ID']!==course['과정ID']) continue;
+
+    var applyPeriod=s['신청시작일']||s['신청마감일']?(s['신청시작일']||'')+' ~ '+(s['신청마감일']||''):'-';
+
+    sessionRows+='<tr>'+
+      '<td>'+(s['회차']||'')+'회차</td>'+
+      '<td>'+(s['시작일']||'')+' ~ '+(s['종료일']||'')+'</td>'+
+      '<td>'+(s['시간표기']||'')+'</td>'+
+      '<td>'+applyPeriod+'</td>'+
+      '<td><span class="badge">'+(s['상태']||'모집중')+'</span></td>'+
+      '<td><button type="button" class="primary" data-apply="'+s['회차ID']+'">신청하기</button></td>'+
+    '</tr>';
+  }
+
+  document.getElementById('courseList').innerHTML=
+    '<div class="tabs">'+courseButtons+'</div>'+
+    '<h2>🧾 훈련개요</h2>'+
+    '<div class="card"><h2>'+course['과정명']+'</h2>'+
+    '<div class="table-wrap"><table class="info-table"><tbody>'+
+    '<tr><th>훈련시간</th><td class="detail-text">'+(course['훈련시간']||'')+'</td></tr>'+
+    '<tr><th>훈련정원</th><td class="detail-text">'+(course['훈련정원']||'')+'</td></tr>'+
+    '<tr><th>훈련장소</th><td class="detail-text">'+(course['훈련장소']||'')+'</td></tr>'+
+    '<tr><th>운영기관</th><td class="detail-text">'+(course['운영기관']||'')+'</td></tr>'+
+    '<tr><th>훈련대상</th><td class="detail-text">'+(course['훈련대상']||'')+'</td></tr>'+
+    '<tr><th>사전지식</th><td class="detail-text">'+(course['사전지식']||'')+'</td></tr>'+
+    '<tr><th>훈련목표</th><td class="detail-text">'+(course['훈련목표']||'')+'</td></tr>'+
+    '<tr><th>특전사항</th><td class="detail-text">'+(course['특전사항']||'')+'</td></tr>'+
+    '</tbody></table></div></div>'+
+    '<h2>📋 커리큘럼</h2>'+
+    '<div class="table-wrap"><table><thead><tr><th>일차</th><th>주제</th><th>세부내용</th><th>시간</th></tr></thead><tbody>'+(curriculumRows||'<tr><td colspan="4">등록된 커리큘럼이 없습니다.</td></tr>')+'</tbody></table></div>'+
+    '<h2>📝 회차별 신청</h2>'+
+    '<div class="table-wrap"><table class="session-table"><thead><tr><th>회차</th><th>교육기간</th><th>시간</th><th>모집기간</th><th>모집상태</th><th>신청하기</th></tr></thead><tbody>'+(sessionRows||'<tr><td colspan="6">등록된 회차가 없습니다.</td></tr>')+'</tbody></table></div>';
+
+  var courseBtns=document.querySelectorAll('[data-course]');
+  for(var a=0;a<courseBtns.length;a++){
+    courseBtns[a].addEventListener('click',function(){
+      selectedCourseId=this.getAttribute('data-course');
+      renderCourseList();
+    });
+  }
+
+  var applyBtns=document.querySelectorAll('[data-apply]');
+  for(var b=0;b<applyBtns.length;b++){
+    applyBtns[b].addEventListener('click',function(){
+      openApply(this.getAttribute('data-apply'));
+    });
+  }
+}
+
+function renderPartners(){
+  document.getElementById('partners').innerHTML=
+    '<h1>🤝 협약기업</h1>'+
+    '<div class="card"><h2>📌 협약안내</h2><p>협약기업은 AI 특화 공동훈련센터와 협약을 체결한 기업입니다.</p><a class="primary" href="#" target="_blank">협약서류 다운로드</a></div>'+
+    '<div class="card"><h2>🔎 협약기업 리스트 확인</h2><input id="partnerSearch" placeholder="회사명을 검색하세요"><div id="partnerTable"></div></div>';
+
+  document.getElementById('partnerSearch').addEventListener('input',function(){
+    partnerPage=1;
+    renderPartnerTable();
+  });
+  renderPartnerTable();
+}
+
+function renderPartnerTable(){
+  var keyword=document.getElementById('partnerSearch')?document.getElementById('partnerSearch').value:'';
+  var list=DATA.partners.filter(function(p){return String(p['기업명']||'').indexOf(keyword)>-1;});
+  var totalPage=Math.max(1,Math.ceil(list.length/pageSize));
+  var rows='';
+  var start=(partnerPage-1)*pageSize,end=partnerPage*pageSize;
+
+  for(var i=start;i<end&&i<list.length;i++){
+    var p=list[i];
+    rows+='<tr><td>'+(p['기업명']||'')+'</td><td>'+(p['업종']||'')+'</td><td>'+(p['상시근로자수']||'')+'</td><td>'+(p['구분']||'')+'</td><td>'+(p['협약상태']||'')+'</td></tr>';
+  }
+
+  document.getElementById('partnerTable').innerHTML=
+    '<div class="table-wrap"><table><thead><tr><th>기업명</th><th>업종</th><th>상시근로자수</th><th>구분</th><th>협약상태</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5">검색 결과가 없습니다.</td></tr>')+'</tbody></table></div>'+
+    '<div class="button-row"><button type="button" class="secondary" id="prevPartner">이전</button><span>'+partnerPage+' / '+totalPage+'</span><button type="button" class="secondary" id="nextPartner">다음</button></div>';
+
+  document.getElementById('prevPartner').addEventListener('click',function(){
+    partnerPage=Math.max(1,partnerPage-1);
+    renderPartnerTable();
+  });
+  document.getElementById('nextPartner').addEventListener('click',function(){
+    partnerPage=Math.min(totalPage,partnerPage+1);
+    renderPartnerTable();
+  });
+}
+
+function renderNotice(){
+  document.getElementById('notice').innerHTML=
+    '<h1>📋 공지사항</h1>'+
+    '<div class="tabs">'+
+    '<button type="button" class="tab-btn '+(selectedNotice==='공지사항'?'active':'')+'" data-notice="공지사항">📢 공지사항</button>'+
+    '<button type="button" class="tab-btn '+(selectedNotice==='FAQ'?'active':'')+'" data-notice="FAQ">❓ FAQ</button>'+
+    '<button type="button" class="tab-btn '+(selectedNotice==='문의하기'?'active':'')+'" data-notice="문의하기">✉️ 문의하기</button>'+
+    '</div><div id="noticeContent"></div>';
+
+  var buttons=document.querySelectorAll('[data-notice]');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){
+      selectedNotice=this.getAttribute('data-notice');
+      renderNotice();
+    });
+  }
+  renderNoticeContent();
+}
+
+function renderNoticeContent(){
+  if(selectedNotice==='공지사항'){
+    var html='';
+    for(var i=0;i<DATA.notices.length;i++){
+      var n=DATA.notices[i];
+      html+='<div class="card"><span class="badge">'+(n['상단고정']==='Y'?'중요':'공지')+'</span><h3>'+(n['제목']||'')+'</h3><p>'+(n['작성일']||'')+'</p><p class="detail-text">'+(n['내용']||'')+'</p></div>';
+    }
+    document.getElementById('noticeContent').innerHTML=html||'<div class="card">등록된 공지사항이 없습니다.</div>';
+    return;
+  }
+
+  if(selectedNotice==='FAQ'){
+    var faq='';
+    for(var j=0;j<DATA.faq.length;j++){
+      var f=DATA.faq[j];
+      faq+='<div class="card"><button type="button" class="secondary faq-btn" data-faq="'+f['FAQID']+'">Q. '+(f['질문']||'')+'</button><p id="faq-'+f['FAQID']+'" class="detail-text" style="display:none;">A. '+(f['답변']||'')+'</p></div>';
+    }
+    document.getElementById('noticeContent').innerHTML=faq||'<div class="card">등록된 FAQ가 없습니다.</div>';
+
+    var faqBtns=document.querySelectorAll('.faq-btn');
+    for(var k=0;k<faqBtns.length;k++){
+      faqBtns[k].addEventListener('click',function(){
+        var el=document.getElementById('faq-'+this.getAttribute('data-faq'));
+        if(el) el.style.display=el.style.display==='none'?'block':'none';
+      });
+    }
+    return;
+  }
+
+  var inquiries='';
+  for(var q=0;q<DATA.inquiries.length;q++){
+    var item=DATA.inquiries[q];
+    inquiries+='<div class="card"><h3>'+(item['문의제목']||'')+'</h3><p>'+(item['문의내용']||'')+'</p><p><b>답변:</b> '+(item['답변']||'답변 대기중입니다.')+'</p></div>';
+  }
+
+  document.getElementById('noticeContent').innerHTML=
+    '<div class="card"><h2>✉️ 문의 접수하기</h2><input id="inqTitle" placeholder="문의제목"><input id="inqName" placeholder="성함"><input id="inqPhone" placeholder="연락처"><input id="inqEmail" placeholder="이메일"><textarea id="inqContent" placeholder="문의내용"></textarea><button type="button" class="primary" id="submitInquiry">문의 접수하기</button></div>'+
+    '<h2>공개 문의 리스트</h2>'+(inquiries||'<div class="card">공개된 문의가 없습니다.</div>');
+
+  document.getElementById('submitInquiry').addEventListener('click',submitInquiryForm);
+}
+
+function openApply(sessionId){
+  var session=DATA.sessions.find(function(s){return s['회차ID']===sessionId;});
+  if(!session) return alert('회차 정보를 찾을 수 없습니다.');
+
+  var course=DATA.courses.find(function(c){return c['과정ID']===session['과정ID'];});
+  if(!course) return alert('과정 정보를 찾을 수 없습니다.');
+
+  var modal=document.getElementById('modal');
+  modal.classList.add('active');
+  modal.innerHTML=
+    '<div class="modal-box"><h2>교육신청</h2><p><b>'+course['과정명']+'</b></p><p>'+session['회차']+'회차 / '+session['시작일']+' ~ '+session['종료일']+'</p>'+
+    '<input id="name" placeholder="이름"><input id="phone" placeholder="핸드폰번호"><input id="rrn" placeholder="주민등록번호 13자리"><input id="email" placeholder="이메일 주소"><input id="companyTel" placeholder="회사 전화번호"><input id="company" placeholder="소속 기업"><input id="department" placeholder="소속 부서"><input id="position" placeholder="직위"><textarea id="motivation" placeholder="지원동기"></textarea><label>재직증명서 업로드</label><input id="file" type="file">'+
+    '<div class="button-row"><button type="button" class="primary" id="submitApply">제출하기</button><button type="button" class="secondary" id="closeModal">닫기</button></div></div>';
+
+  document.getElementById('closeModal').addEventListener('click',closeModal);
+  document.getElementById('submitApply').addEventListener('click',function(){submitApply(sessionId);});
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('active');}
+
+function submitApply(sessionId){
+  var session=DATA.sessions.find(function(s){return s['회차ID']===sessionId;});
+  var course=DATA.courses.find(function(c){return c['과정ID']===session['과정ID'];});
+  var fileInput=document.getElementById('file');
+
+  var form={
+    sessionId:sessionId,
+    courseTitle:course['과정명'],
+    round:session['회차'],
+    name:document.getElementById('name').value,
+    phone:document.getElementById('phone').value,
+    rrn:document.getElementById('rrn').value,
+    email:document.getElementById('email').value,
+    companyTel:document.getElementById('companyTel').value,
+    company:document.getElementById('company').value,
+    department:document.getElementById('department').value,
+    position:document.getElementById('position').value,
+    motivation:document.getElementById('motivation').value
+  };
+
+  if(!form.name||!form.phone||!form.rrn||!form.email||!form.company){
+    alert('이름, 핸드폰번호, 주민등록번호, 이메일, 소속기업은 필수입니다.');
+    return;
+  }
+
+  if(fileInput.files.length>0){
+    var file=fileInput.files[0];
+    var reader=new FileReader();
+    reader.onload=function(e){
+      form.fileName=file.name;
+      form.fileMimeType=file.type;
+      form.fileBase64=e.target.result.split(',')[1];
+      saveApplication(form);
+    };
+    reader.readAsDataURL(file);
+  }else{
+    saveApplication(form);
+  }
+}
+
+function saveApplication(form){
+  google.script.run.withSuccessHandler(function(result){
+    alert(result.message);
+    closeModal();
+  }).withFailureHandler(function(error){
+    alert('신청 저장 중 오류가 발생했습니다: '+error.message);
+  }).submitApplication(form);
+}
+
+function submitInquiryForm(){
+  var form={
+    title:document.getElementById('inqTitle').value,
+    name:document.getElementById('inqName').value,
+    phone:document.getElementById('inqPhone').value,
+    email:document.getElementById('inqEmail').value,
+    content:document.getElementById('inqContent').value
+  };
+
+  if(!form.title||!form.name||!form.phone||!form.email||!form.content){
+    alert('문의 정보를 모두 입력해주세요.');
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(result){
+    alert(result.message);
+    location.reload();
+  }).withFailureHandler(function(error){
+    alert('문의 저장 중 오류가 발생했습니다: '+error.message);
+  }).submitInquiry(form);
+}
+</script>
+</body>
+</html>
